@@ -1,0 +1,27 @@
+diff --git a/init/init.cpp b/init/init.cpp
+index ce2100c..b3dfd3b 100644
+--- a/init/init.cpp
++++ b/init/init.cpp
+@@ -116,20 +116,8 @@ static void LoadBootScripts(ActionManager& action_manager, ServiceList& service_
+     std::string bootscript = GetProperty("ro.boot.init_rc", "");
+     if (bootscript.empty()) {
+         parser.ParseConfig("/init.rc");
+-        if (!parser.ParseConfig("/usr/libexec/droid-hybris/system/etc/init")) {
+-            late_import_paths.emplace_back("/usr/libexec/droid-hybris/system/etc/init");
+-        }
+-        if (!parser.ParseConfig("/system/etc/init")) {
+-            late_import_paths.emplace_back("/system/etc/init");
+-        }
+-        if (!parser.ParseConfig("/product/etc/init")) {
+-            late_import_paths.emplace_back("/product/etc/init");
+-        }
+-        if (!parser.ParseConfig("/odm/etc/init")) {
+-            late_import_paths.emplace_back("/odm/etc/init");
+-        }
+-        if (!parser.ParseConfig("/vendor/etc/init")) {
+-            late_import_paths.emplace_back("/vendor/etc/init");
++        if (!parser.ParseConfig("/usr/libexec/hal-droid/system/etc/init")) {
++            late_import_paths.emplace_back("/usr/libexec/hal-droid/system/etc/init");
+         }
+     } else {
+         parser.ParseConfig(bootscript);

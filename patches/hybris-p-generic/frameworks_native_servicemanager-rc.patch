@@ -1,0 +1,51 @@
+diff --git a/cmds/servicemanager/servicemanager.rc b/cmds/servicemanager/servicemanager.rc
+index 03803d1..71ac812 100644
+--- a/cmds/servicemanager/servicemanager.rc
++++ b/cmds/servicemanager/servicemanager.rc
+@@ -1,43 +1,3 @@
+-service servicemanager /system/bin/servicemanager
+-    class core animation
+-    user system
+-    group system readproc
+-    critical
+-    onrestart restart healthd
+-#    onrestart restart zygote
+-#    onrestart restart audioserver
+-#    onrestart restart media
+-#    onrestart restart surfaceflinger
+-#    onrestart restart inputflinger
+-#    onrestart restart drm
+-#    onrestart restart cameraserver
+-#    onrestart restart keystore
+-#    onrestart restart gatekeeperd
+-    onrestart restart miniaf
+-    onrestart restart minimedia
+-    onrestart restart minisf
+-    writepid /dev/cpuset/system-background/tasks
+-    shutdown critical
+-
+-service minimedia /usr/libexec/droid-hybris/system/bin/minimediaservice
+-    class main
+-    user media
+-    group audio camera
+-    ioprio rt 4
+-
+-service minisf /usr/libexec/droid-hybris/system/bin/minisfservice
+-    class main
+-    user system
+-    group graphics
+-
+-service miniaf /usr/libexec/droid-hybris/system/bin/miniafservice
+-    class main
+-    user system
+-    group audio
+-
+-# dummy service to create the (somehow) missing settingsd socket for rild
+-service settingsd_HYBRIS /bin/sleep infinity
+-    setenv LD_LIBRARY_PATH /usr/lib:/lib
+-    socket settingsd stream 0600 radio radio
+-    class early_hal
+-    oneshot
++service servicemanager /usr/libexec/hal-droid/system/bin/servicemanager
++    setenv LD_PRELOAD /usr/libexec/hal-droid/system/lib/libselinux_stubs.so
++    class core

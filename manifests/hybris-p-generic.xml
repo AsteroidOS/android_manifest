@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="aosp" fetch="https://android.googlesource.com" />
+  <remote name="github" fetch="https://github.com/" />
+  <default revision="refs/tags/android-9.0.0_r46" remote="aosp" sync-j="4" />
+
+  <project path="art" name="platform/art" />
+  <project path="bionic" name="platform/bionic" />
+  <project path="bootable/recovery" name="platform/bootable/recovery" />
+  <project path="build/blueprint" name="platform/build/blueprint" />
+  <project path="build/kati" name="platform/build/kati" />
+  <project path="build/make" name="platform/build">
+    <copyfile src="core/root.mk" dest="Makefile" />
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="build/soong" name="platform/build/soong">
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
+  <project path="development" name="platform/development" />
+  <project path="external/avb" name="platform/external/avb" />
+  <project path="external/boringssl" name="platform/external/boringssl" />
+  <project path="external/brotli" name="platform/external/brotli" />
+  <project path="external/bsdiff" name="platform/external/bsdiff" />
+  <project path="external/bzip2" name="platform/external/bzip2" />
+  <project path="external/clang" name="platform/external/clang" />
+  <project path="external/compiler-rt" name="platform/external/compiler-rt" />
+  <project path="external/e2fsprogs" name="platform/external/e2fsprogs" />
+  <project path="external/eigen" name="platform/external/eigen" />
+  <project path="external/expat" name="platform/external/expat" />
+  <project path="external/fec" name="platform/external/fec" />
+  <project path="external/googletest" name="platform/external/googletest" />
+  <project path="external/icu" name="platform/external/icu" />
+  <project path="external/jemalloc" name="platform/external/jemalloc" />
+  <project path="external/jsoncpp" name="platform/external/jsoncpp" />
+  <project path="external/kernel-headers" name="platform/external/kernel-headers" />
+  <project path="external/libcap" name="platform/external/libcap" />
+  <project path="external/libchrome" name="platform/external/libchrome" />
+  <project path="external/libcxx" name="platform/external/libcxx" />
+  <project path="external/libcxxabi" name="platform/external/libcxxabi" />
+  <project path="external/libunwind" name="platform/external/libunwind" />
+  <project path="external/libunwind_llvm" name="platform/external/libunwind_llvm" />
+  <project path="external/llvm" name="platform/external/llvm" />
+  <project path="external/lzma" name="platform/external/lzma" />
+  <project path="external/mdnsresponder" name="platform/external/mdnsresponder" />
+  <project path="external/minijail" name="platform/external/minijail" />
+  <project path="external/pcre" name="platform/external/pcre" />
+  <project path="external/protobuf" name="platform/external/protobuf" />
+  <project path="external/safe-iop" name="platform/external/safe-iop" />
+  <project path="external/selinux" name="platform/external/selinux" />
+  <project path="external/sonivox" name="platform/external/sonivox" />
+  <project path="external/speex" name="platform/external/speex" />
+  <project path="external/squashfs-tools" name="platform/external/squashfs-tools" />
+  <project path="external/valgrind" name="platform/external/valgrind" />
+  <project path="external/vixl" name="platform/external/vixl" />
+  <project path="external/zlib" name="platform/external/zlib" />
+  <project path="frameworks/av" name="platform/frameworks/av" />
+  <project path="frameworks/hardware/interfaces" name="platform/frameworks/hardware/interfaces" />
+  <project path="frameworks/native" name="platform/frameworks/native" />
+  <project path="frameworks/opt/net/wifi" name="platform/frameworks/opt/net/wifi" />
+  <project path="hardware/interfaces" name="platform/hardware/interfaces" />
+  <project path="hardware/libhardware" name="platform/hardware/libhardware" />
+  <project path="hardware/libhardware_legacy" name="platform/hardware/libhardware_legacy" />
+  <project path="libnativehelper" name="platform/libnativehelper" />
+  <project path="prebuilts/build-tools" name="platform/prebuilts/build-tools" clone-depth="1" />
+  <project path="prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" clone-depth="1" />
+  <project path="prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9" name="platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9" clone-depth="1" />
+  <project path="prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.15-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.15-4.8" clone-depth="1" />
+  <project path="prebuilts/go/linux-x86" name="platform/prebuilts/go/linux-x86" clone-depth="1" />
+  <project path="prebuilts/misc" name="platform/prebuilts/misc" clone-depth="1" />
+  <project path="prebuilts/ndk" name="platform/prebuilts/ndk" clone-depth="1" />
+  <project path="prebuilts/sdk" name="platform/prebuilts/sdk" clone-depth="1" />
+  <project path="system/bt" name="platform/system/bt" />
+  <project path="system/core" name="platform/system/core" />
+  <project path="system/extras" name="platform/system/extras" />
+  <project path="system/libfmq" name="platform/system/libfmq" />
+  <project path="system/libhidl" name="platform/system/libhidl" />
+  <project path="system/libhwbinder" name="platform/system/libhwbinder" />
+  <project path="system/media" name="platform/system/media" />
+  <project path="system/tools/aidl" name="platform/system/tools/aidl" />
+  <project path="system/tools/hidl" name="platform/system/tools/hidl" />
+  <project path="system/vold" name="platform/system/vold" />
+  <project path="toolchain/pgo-profiles" name="toolchain/pgo-profiles" />
+
+  <project path="device/asteroid/generic" name="AsteroidOS/android_device_asteroid_generic" remote="github" revision="af5dafe1a25f1a30e44652b3cf6bd8a8a7a0e33b" />
+  <project path="external/droidmedia" name="sailfishos/droidmedia" remote="github" revision="0ed4c1f9319990b35f16ab6b89ef0aee8dafd2fa" />
+  <project path="hybris/selinux_stubs" name="mer-hybris/android_external_selinux_stubs" remote="github" revision="e63ed1f44eda1673f003155cbdaf146063c871a2" />
+  <project path="hybris-patches" name="mer-hybris/hybris-patches" remote="github" revision="092b0503f3dbdc62c9e4ef132fd3b9ee8c6d4a32" />
+  <project path="libhybris" name="libhybris/libhybris" remote="github" revision="66782eec69a310d5e8fed12bda3fa2a14ca58e64" />
+</manifest>
