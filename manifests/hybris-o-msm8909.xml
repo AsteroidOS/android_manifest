@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="aosp" fetch="https://android.googlesource.com" />
+  <remote name="github" fetch="https://github.com/" />
+  <remote name="clo" fetch="https://git.codelinaro.org/clo/la" />
+  <default revision="refs/tags/android-8.0.0_r36" remote="aosp" sync-j="4" />
+
+  <project path="art" name="platform/art" />
+  <project path="bootable/recovery" name="platform/bootable/recovery" />
+  <project path="build/blueprint" name="platform/build/blueprint" />
+  <project path="build/kati" name="platform/build/kati" />
+  <project path="build/make" name="platform/build">
+    <copyfile src="core/root.mk" dest="Makefile" />
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="build/soong" name="platform/build/soong">
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
+  <project path="development" name="platform/development" />
+  <project path="device/common" name="device/common" />
+  <project path="device/generic/armv7-a-neon" name="device/generic/armv7-a-neon" />
+  <project path="device/generic/common" name="device/generic/common" />
+  <project path="external/avb" name="platform/external/avb" />
+  <project path="external/bison" name="platform/external/bison" />
+  <project path="external/boringssl" name="platform/external/boringssl" />
+  <project path="external/clang" name="platform/external/clang" />
+  <project path="external/compiler-rt" name="platform/external/compiler-rt" />
+  <project path="external/dng_sdk" name="platform/external/dng_sdk" />
+  <project path="external/expat" name="platform/external/expat" />
+  <project path="external/fec" name="platform/external/fec" />
+  <project path="external/freetype" name="platform/external/freetype" />
+  <project path="external/googletest" name="platform/external/googletest" />
+  <project path="external/icu" name="platform/external/icu" />
+  <project path="external/jemalloc" name="platform/external/jemalloc" />
+  <project path="external/kernel-headers" name="platform/external/kernel-headers" />
+  <project path="external/libcap" name="platform/external/libcap" />
+  <project path="external/libcxx" name="platform/external/libcxx" />
+  <project path="external/libcxxabi" name="platform/external/libcxxabi" />
+  <project path="external/libjpeg-turbo" name="platform/external/libjpeg-turbo" />
+  <project path="external/libnl" name="platform/external/libnl" />
+  <project path="external/libpng" name="platform/external/libpng" />
+  <project path="external/libunwind" name="platform/external/libunwind" />
+  <project path="external/libunwind_llvm" name="platform/external/libunwind_llvm" />
+  <project path="external/llvm" name="platform/external/llvm" />
+  <project path="external/lzma" name="platform/external/lzma" />
+  <project path="external/pcre" name="platform/external/pcre" />
+  <project path="external/piex" name="platform/external/piex" />
+  <project path="external/protobuf" name="platform/external/protobuf" />
+  <project path="external/safe-iop" name="platform/external/safe-iop" />
+  <project path="external/selinux" name="platform/external/selinux" />
+  <project path="external/sfntly" name="platform/external/sfntly" />
+  <project path="external/skia" name="platform/external/skia" />
+  <project path="external/sonivox" name="platform/external/sonivox" />
+  <project path="external/speex" name="platform/external/speex" />
+  <project path="external/squashfs-tools" name="platform/external/squashfs-tools" />
+  <project path="external/svox" name="platform/external/svox" />
+  <project path="external/webp" name="platform/external/webp" />
+  <project path="external/zlib" name="platform/external/zlib" />
+  <project path="frameworks/av" name="platform/frameworks/av" />
+  <project path="frameworks/base" name="platform/frameworks/base" />
+  <project path="frameworks/hardware/interfaces" name="platform/frameworks/hardware/interfaces" />
+  <project path="frameworks/opt/net/wifi" name="platform/frameworks/opt/net/wifi" />
+  <project path="frameworks/support" name="platform/frameworks/support" />
+  <project path="frameworks/wilhelm" name="platform/frameworks/wilhelm" />
+  <project path="hardware/interfaces" name="platform/hardware/interfaces" />
+  <project path="hardware/libhardware_legacy" name="platform/hardware/libhardware_legacy" />
+  <project path="hardware/qcom/wlan" name="platform/hardware/qcom/wlan" />
+  <project path="hardware/ril" name="platform/hardware/ril" />
+  <project path="libcore" name="platform/libcore" />
+  <project path="libnativehelper" name="platform/libnativehelper" />
+  <project path="prebuilts/abi-dumps/ndk" name="platform/prebuilts/abi-dumps/ndk" clone-depth="1" />
+  <project path="prebuilts/abi-dumps/vndk" name="platform/prebuilts/abi-dumps/vndk" clone-depth="1" />
+  <project path="prebuilts/build-tools" name="platform/prebuilts/build-tools" clone-depth="1" />
+  <project path="prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" clone-depth="1" />
+  <project path="prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9" name="platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9" clone-depth="1" />
+  <project path="prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.15-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.15-4.8" clone-depth="1" />
+  <project path="prebuilts/go/linux-x86" name="platform/prebuilts/go/linux-x86" clone-depth="1" />
+  <project path="prebuilts/misc" name="platform/prebuilts/misc" clone-depth="1" />
+  <project path="prebuilts/ndk" name="platform/prebuilts/ndk" clone-depth="1" />
+  <project path="prebuilts/sdk" name="platform/prebuilts/sdk" clone-depth="1" />
+  <project path="system/extras" name="platform/system/extras" />
+  <project path="system/libhidl" name="platform/system/libhidl" />
+  <project path="system/libhwbinder" name="platform/system/libhwbinder" />
+  <project path="system/libvintf" name="platform/system/libvintf" />
+  <project path="system/media" name="platform/system/media" />
+  <project path="system/sepolicy" name="platform/system/sepolicy" />
+  <project path="system/tools/aidl" name="platform/system/tools/aidl" />
+  <project path="system/tools/hidl" name="platform/system/tools/hidl" />
+  <project path="system/vold" name="platform/system/vold" />
+  <project path="test/vts" name="platform/test/vts" />
+
+  <project path="bionic" name="AsteroidOS/android_bionic" remote="github" revision="dcc5e709cd950c877aaed7c6619384ed306ed70c" />
+  <project path="system/core" name="AsteroidOS/android_system_core" remote="github" revision="3f87e7c95fa40173744b533ab64dfee3c9ea6e3c" />
+  <project path="frameworks/native" name="AsteroidOS/android_frameworks_native" remote="github" revision="f9506dbcccbe822d516d44c19d55fcfe5d3add92" />
+  <project path="hardware/libhardware" name="AsteroidOS/android_hardware_libhardware" remote="github" revision="019c7ab0ef3dc8bccfc021706e30dcd289ea4124" />
+  <project path="hardware/qcom/display" name="AsteroidOS/android_hardware_qcom_display" remote="github" revision="28e087fb13b5702aae5fdf481eabf22ed90894b8" />
+  <project path="external/droidmedia" name="AsteroidOS/droidmedia" remote="github" revision="b97bd6376dff3e7882285ec462798d0ace13c396" />
+  <project path="external/selinux_stubs" name="mer-hybris/android_external_selinux_stubs" remote="github" revision="e63ed1f44eda1673f003155cbdaf146063c871a2" />
+  <project path="vendor/qcom/opensource/display-frameworks" name="platform/vendor/qcom-opensource/display-frameworks" remote="clo" revision="b51410e4255a7da2cfb329346e63bb0ae3ea1c4d" />
+  <project path="libhybris" name="libhybris/libhybris" remote="github" revision="75b36dcac40055fe95d56c18d8cd01d6a30cf186" />
+  <project path="kernel/msm" name="kernel/msm" revision="ef2880c313e30d5b99e138599fd3d81d90daae3e" />
+</manifest>
