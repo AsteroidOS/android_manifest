@@ -1,0 +1,98 @@
+FROM ubuntu:18.04 AS git
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive \
+        apt-get install -y --no-install-recommends \
+            build-essential \
+            ca-certificates \
+            curl \
+            libcurl4-gnutls-dev \
+            libexpat1-dev \
+            xz-utils \
+            zlib1g-dev
+
+ARG GIT_VERSION=2.47.3
+ARG GIT_SHA256=9c2eb1250781b3e5bfef098572d07fdf132d67e6c065e4307332ade9819a1501
+RUN curl -fsSL -o /tmp/git.tar.xz \
+        "https://mirrors.edge.kernel.org/pub/software/scm/git/git-${GIT_VERSION}.tar.xz" \
+    && echo "${GIT_SHA256}  /tmp/git.tar.xz" | sha256sum -c - \
+    && mkdir /tmp/git \
+    && tar -xJf /tmp/git.tar.xz -C /tmp/git --strip-components=1 \
+    && make -C /tmp/git -j"$(nproc)" prefix=/usr/local \
+        NO_GETTEXT=1 NO_OPENSSL=1 NO_PERL=1 NO_PYTHON=1 NO_TCLTK=1 \
+        INSTALL_SYMLINKS=1 DESTDIR=/opt/git install
+
+FROM ubuntu:18.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bc \
+        binutils \
+        bison \
+        build-essential \
+        ca-certificates \
+        curl \
+        flex \
+        g++-multilib \
+        gcc-multilib \
+        gperf \
+        lib32ncurses5-dev \
+        lib32z1-dev \
+        libc6-dev-i386 \
+        libcurl3-gnutls \
+        libexpat1 \
+        libglib2.0-0 \
+        liblz4-tool \
+        libncurses5 \
+        libxml2-utils \
+        openjdk-8-jdk \
+        python \
+        rsync \
+        unzip \
+        xsltproc \
+        zip \
+        zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=git /opt/git/usr/local /usr/local
+
+ENV JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+ENV PATH=$JAVA_HOME/bin:$PATH
+
+RUN java -version 2>&1 | grep '^openjdk version "1\.8\.' \
+    && javac -version 2>&1 | grep '^javac 1\.8\.' \
+    && jar cf /tmp/smoke-test.jar /etc/hostname \
+    && rm /tmp/smoke-test.jar \
+    && python -c 'import sys; assert sys.version_info[0] == 2'
+
+ARG REPO_PYTHON_RELEASE=20250517
+ARG REPO_PYTHON_VERSION=3.12.10
+ARG REPO_PYTHON_SHA256=0356bd1db292781a20e011d789f0c41ea5ec04731c8236c8185b53a54faf2871
+RUN curl -fsSL -o /tmp/python.tar.gz \
+        "https://github.com/astral-sh/python-build-standalone/releases/download/${REPO_PYTHON_RELEASE}/cpython-${REPO_PYTHON_VERSION}%2B${REPO_PYTHON_RELEASE}-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz" \
+    && echo "${REPO_PYTHON_SHA256}  /tmp/python.tar.gz" | sha256sum -c - \
+    && mkdir /opt/repo-python \
+    && tar -xzf /tmp/python.tar.gz -C /opt/repo-python --strip-components=1 \
+    && rm /tmp/python.tar.gz
+
+ARG REPO_SHA256=d5a78beb87231cadcab6cf40a4db7ea563db70e67a21c249c99090fed6b448a7
+RUN curl -fsSL -o /opt/repo-python/repo \
+        https://storage.googleapis.com/git-repo-downloads/repo-2.75 \
+    && echo "${REPO_SHA256}  /opt/repo-python/repo" | sha256sum -c - \
+    && printf '#!/bin/sh\nexec /opt/repo-python/bin/python3 /opt/repo-python/repo "$@"\n' \
+        > /usr/local/bin/repo \
+    && chmod 0755 /usr/local/bin/repo
+
+RUN git config --system safe.directory '*' \
+    && git config --system user.name hybris-builder \
+    && git config --system user.email hybris-builder@localhost \
+    && git config --system color.ui false \
+    && mkdir -m 1777 /work
+
+ENV LC_ALL=C \
+    USER=hybris-builder \
+    HOME=/work
+
+WORKDIR /work
