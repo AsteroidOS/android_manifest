@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Bhushan Shah <bhush94@gmail.com>
+Date: Wed, 20 Jun 2018 18:54:30 +0530
+Subject: [PATCH] link with libdsyscalls on libGLESv2 as well
+
+Change-Id: Ifaf01d88e8197887fd60c50a63b63b0e9586f3c6
+---
+ opengl/libs/Android.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/opengl/libs/Android.mk b/opengl/libs/Android.mk
+index 943fe6c8b..81499a90c 100644
+--- a/opengl/libs/Android.mk
++++ b/opengl/libs/Android.mk
+@@ -135,7 +135,7 @@ LOCAL_SRC_FILES:= \
+ 
+ LOCAL_CLANG := false
+ LOCAL_ARM_MODE := arm
+-LOCAL_SHARED_LIBRARIES += libcutils libutils liblog libEGL
++LOCAL_SHARED_LIBRARIES += libcutils libutils liblog libEGL libdsyscalls
+ LOCAL_MODULE:= libGLESv3
+ LOCAL_SHARED_LIBRARIES += libdl
+ # we need to access the private Bionic header <bionic_tls.h>

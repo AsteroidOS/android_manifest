@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Martin Ghosal <martin_ghosal@hotmail.co.uk>
+Date: Sun, 29 Nov 2015 17:45:25 +0000
+Subject: [PATCH] (hybris) Fixed circular dependency
+
+Change-Id: I30ac76e451ebfe2d5786024a63637d770dd5110c
+---
+ libc/Android.mk | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/libc/Android.mk b/libc/Android.mk
+index 7c729b627..808362022 100644
+--- a/libc/Android.mk
++++ b/libc/Android.mk
+@@ -1482,6 +1482,7 @@ LOCAL_ADDITIONAL_DEPENDENCIES :=
+ # with missing symbols. Since this library is just a bunch of stubs, we set
+ # LOCAL_ALLOW_UNDEFINED_SYMBOLS to remove --no-undefined from the linker flags.
+ LOCAL_ALLOW_UNDEFINED_SYMBOLS := true
++LOCAL_CXX_STL := none
+ LOCAL_SYSTEM_SHARED_LIBRARIES :=
+ 
+ include $(BUILD_SHARED_LIBRARY)

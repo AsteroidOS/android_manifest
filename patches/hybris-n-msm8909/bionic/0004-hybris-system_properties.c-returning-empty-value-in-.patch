@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ricardo Salveti de Araujo <ricardo.salveti@canonical.com>
+Date: Fri, 10 Jan 2014 23:09:43 -0200
+Subject: [PATCH] (hybris) system_properties.c: returning empty value in case
+ it's called from Ubuntu
+
+As it can't access the memory map, and /dev/__properties__ is not
+available unless you're inside the Android container.
+
+Change-Id: I1b9e161011d913cc10d6734c8ae7b9991d7fa4cb
+Signed-off-by: Ricardo Salveti de Araujo <ricardo.salveti@canonical.com>
+
+Conflicts:
+	libc/bionic/system_properties.c
+---
+ libc/bionic/system_properties.cpp | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/libc/bionic/system_properties.cpp b/libc/bionic/system_properties.cpp
+index 9c992da52..9da5955f1 100644
+--- a/libc/bionic/system_properties.cpp
++++ b/libc/bionic/system_properties.cpp
+@@ -1135,6 +1135,12 @@ int __system_property_get(const char *name, char *value)
+ {
+     const prop_info *pi = __system_property_find(name);
+ 
++    /* In case we're called from Ubuntu */
++    if (__system_property_area__ == NULL) {
++        value[0] = 0;
++        return 0;
++    }
++
+     if (pi != 0) {
+         return __system_property_read(pi, 0, value);
+     } else {

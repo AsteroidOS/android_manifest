@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ricardo Salveti de Araujo <ricardo.salveti@canonical.com>
+Date: Mon, 26 Nov 2012 15:02:39 -0200
+Subject: [PATCH] binder: don't use android's check permission feature
+
+Change-Id: I70946811c0af9899c46b4217f662bb41503b36e8
+Signed-off-by: Ricardo Salveti de Araujo <ricardo.salveti@canonical.com>
+Signed-off-by: Ondrej Kubik <ondrej.kubik@canonical.com>
+(cherry picked from commit 00a0316b7d4d82437d733479fe7a0890a8f28fe7)
+---
+ libs/binder/IServiceManager.cpp | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/libs/binder/IServiceManager.cpp b/libs/binder/IServiceManager.cpp
+index 61f24d680..f17503a88 100644
+--- a/libs/binder/IServiceManager.cpp
++++ b/libs/binder/IServiceManager.cpp
+@@ -57,6 +57,7 @@ static String16 _permission("permission");
+ 
+ bool checkCallingPermission(const String16& permission, int32_t* outPid, int32_t* outUid)
+ {
++    return true;
+     IPCThreadState* ipcState = IPCThreadState::self();
+     pid_t pid = ipcState->getCallingPid();
+     uid_t uid = ipcState->getCallingUid();
+@@ -67,6 +68,8 @@ bool checkCallingPermission(const String16& permission, int32_t* outPid, int32_t
+ 
+ bool checkPermission(const String16& permission, pid_t pid, uid_t uid)
+ {
++    return true;
++
+ #ifdef __BRILLO__
+     // Brillo doesn't currently run ActivityManager or support framework permissions.
+     return true;

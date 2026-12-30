@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: David Greaves <david.greaves@jollamobile.com>
+Date: Tue, 25 Nov 2014 14:57:43 +0100
+Subject: [PATCH] (hybris) Use __get_tls_hooks
+
+Change-Id: Ib15916b1c44678f53a182091f978438b7eaa6041
+Signed-off-by: David Greaves <david.greaves@jollamobile.com>
+---
+ opengl/libs/hooks.h | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/opengl/libs/hooks.h b/opengl/libs/hooks.h
+index e14075cdb..5df8935ef 100644
+--- a/opengl/libs/hooks.h
++++ b/opengl/libs/hooks.h
+@@ -34,7 +34,7 @@
+ #include <GLES3/gl32.h>
+ 
+ // set to 1 for debugging
+-#define USE_SLOW_BINDING    0
++#define USE_SLOW_BINDING    1
+ 
+ #undef NELEM
+ #define NELEM(x)            (sizeof(x)/sizeof(*(x)))
+@@ -76,16 +76,10 @@ struct gl_hooks_t {
+ 
+ EGLAPI void setGlThreadSpecific(gl_hooks_t const *value);
+ 
+-// We have a dedicated TLS slot in bionic
+-inline gl_hooks_t const * volatile * get_tls_hooks() {
+-    volatile void *tls_base = __get_tls();
+-    gl_hooks_t const * volatile * tls_hooks =
+-            reinterpret_cast<gl_hooks_t const * volatile *>(tls_base);
+-    return tls_hooks;
+-}
++extern "C" gl_hooks_t const **__get_tls_hooks(); 
+ 
+ inline EGLAPI gl_hooks_t const* getGlThreadSpecific() {
+-    gl_hooks_t const * volatile * tls_hooks = get_tls_hooks();
++    gl_hooks_t const ** tls_hooks = __get_tls_hooks();
+     gl_hooks_t const* hooks = tls_hooks[TLS_SLOT_OPENGL_API];
+     return hooks;
+ }

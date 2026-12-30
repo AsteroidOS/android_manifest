@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: David Greaves <david.greaves@jollamobile.com>
+Date: Tue, 25 Nov 2014 14:53:30 +0100
+Subject: [PATCH] (hybris) Use libdsyscalls
+
+Signed-off-by: David Greaves <david.greaves@jollamobile.com>
+
+Conflicts:
+	opengl/libs/Android.mk
+
+Change-Id: I2e2b2507d4bd601b94b6130d644d42d0d82a3090
+---
+ opengl/libs/Android.mk | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/opengl/libs/Android.mk b/opengl/libs/Android.mk
+index 24e4c19a5..943fe6c8b 100644
+--- a/opengl/libs/Android.mk
++++ b/opengl/libs/Android.mk
+@@ -31,7 +31,7 @@ LOCAL_SRC_FILES:= 	       \
+ 	EGL/Loader.cpp 	       \
+ #
+ 
+-LOCAL_SHARED_LIBRARIES += libbinder libcutils libutils liblog libui
++LOCAL_SHARED_LIBRARIES += libbinder libcutils libutils liblog libui libdsyscalls
+ LOCAL_MODULE:= libEGL
+ LOCAL_LDFLAGS += -Wl,--exclude-libs=ALL
+ LOCAL_SHARED_LIBRARIES += libdl
+@@ -78,7 +78,7 @@ LOCAL_SRC_FILES:= 		\
+ #
+ 
+ LOCAL_CLANG := false
+-LOCAL_SHARED_LIBRARIES += libcutils liblog libEGL
++LOCAL_SHARED_LIBRARIES += libcutils liblog libEGL libdsyscalls
+ LOCAL_MODULE:= libGLESv1_CM
+ 
+ LOCAL_SHARED_LIBRARIES += libdl
+@@ -107,7 +107,7 @@ LOCAL_SRC_FILES:= \
+ 
+ LOCAL_CLANG := false
+ LOCAL_ARM_MODE := arm
+-LOCAL_SHARED_LIBRARIES += libcutils libutils liblog libEGL
++LOCAL_SHARED_LIBRARIES += libcutils libutils liblog libEGL libdsyscalls
+ LOCAL_MODULE:= libGLESv2
+ 
+ LOCAL_SHARED_LIBRARIES += libdl

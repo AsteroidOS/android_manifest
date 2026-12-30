@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Ondrej Kubik <ondrej.kubik@canonical.com>
+Date: Tue, 14 Jul 2015 11:48:56 +0100
+Subject: [PATCH] BufferQueue.cpp: allocate directly as we don't have SF
+
+Change-Id: I4bd3f6e057a24fe16360b7930c6fdd1f8ad9cbf2
+
+Signed-off-by: Ondrej Kubik <ondrej.kubik@canonical.com>
+(cherry picked from commit ac0afed7230dfc01c26150956299b3c2643f70de)
+---
+ libs/gui/BufferQueueCore.cpp | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/libs/gui/BufferQueueCore.cpp b/libs/gui/BufferQueueCore.cpp
+index 4f6ecffd6..15178ebfb 100644
+--- a/libs/gui/BufferQueueCore.cpp
++++ b/libs/gui/BufferQueueCore.cpp
+@@ -32,6 +32,7 @@
+ #include <gui/BufferQueueCore.h>
+ #include <gui/IConsumerListener.h>
+ #include <gui/IGraphicBufferAlloc.h>
++#include <gui/GraphicBufferAlloc.h>
+ #include <gui/IProducerListener.h>
+ #include <gui/ISurfaceComposer.h>
+ #include <private/gui/ComposerService.h>
+@@ -93,10 +94,10 @@ BufferQueueCore::BufferQueueCore(const sp<IGraphicBufferAlloc>& allocator) :
+     mUniqueId(getUniqueId())
+ {
+     if (allocator == NULL) {
+-        sp<ISurfaceComposer> composer(ComposerService::getComposerService());
+-        mAllocator = composer->createGraphicBufferAlloc();
+-        if (mAllocator == NULL) {
+-            BQ_LOGE("createGraphicBufferAlloc failed");
++        // Allocate directly as with Ubuntu Touch we don't have SF
++        mAllocator = new GraphicBufferAlloc();
++        if (mAllocator == 0) {
++            BQ_LOGE("GraphicBufferAlloc() failed in BufferQueue()");
+         }
+     }
+ 

@@ -1,0 +1,87 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>
+Date: Thu, 9 Feb 2017 21:48:19 +0200
+Subject: [PATCH] (hybris) Fix disabling selinux.
+
+Change-Id: I0511b2a0de1b20996f4fb8e9f3569acb41e2cf0f
+---
+ init/init.cpp             | 3 +++
+ init/property_service.cpp | 3 +++
+ init/service.cpp          | 8 ++++++--
+ 3 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/init/init.cpp b/init/init.cpp
+index 6f0cc47f3..c80deaf10 100644
+--- a/init/init.cpp
++++ b/init/init.cpp
+@@ -548,6 +548,9 @@ static int audit_callback(void *data, security_class_t /*cls*/, char *buf, size_
+ }
+ 
+ static void selinux_initialize(bool in_kernel_domain) {
++    // Disable in Mer
++    return;
++
+     Timer t;
+ 
+     selinux_callback cb;
+diff --git a/init/property_service.cpp b/init/property_service.cpp
+index 76b1b72f5..469c340e8 100644
+--- a/init/property_service.cpp
++++ b/init/property_service.cpp
+@@ -72,6 +72,9 @@ void property_init() {
+ 
+ static int check_mac_perms(const char *name, char *sctx, struct ucred *cr)
+ {
++    // Disable permission check in Mer
++    return 1;
++
+     char *tctx = NULL;
+     int result = 0;
+     property_audit_data audit_data;
+diff --git a/init/service.cpp b/init/service.cpp
+index 3149f8e64..c5a2a2ff4 100644
+--- a/init/service.cpp
++++ b/init/service.cpp
+@@ -344,6 +344,8 @@ bool Service::Start() {
+     }
+ 
+     std::string scon;
++// Disable SELinux
++/*
+     if (!seclabel_.empty()) {
+         scon = seclabel_;
+     } else {
+@@ -384,7 +386,7 @@ bool Service::Start() {
+             return false;
+         }
+     }
+-
++*/
+     NOTICE("Starting service '%s'...\n", name_.c_str());
+ 
+     pid_t pid = fork();
+@@ -400,7 +402,7 @@ bool Service::Start() {
+                                 (si.type == "dgram" ? SOCK_DGRAM :
+                                  SOCK_SEQPACKET)));
+             const char* socketcon =
+-                !si.socketcon.empty() ? si.socketcon.c_str() : scon.c_str();
++                !si.socketcon.empty() ? si.socketcon.c_str() : NULL;
+ 
+             int s = create_socket(si.name.c_str(), socket_type, si.perm,
+                                   si.uid, si.gid, socketcon);
+@@ -452,6 +454,7 @@ bool Service::Start() {
+                 _exit(127);
+             }
+         }
++/*
+         if (!seclabel_.empty()) {
+             if (setexeccon(seclabel_.c_str()) < 0) {
+                 ERROR("cannot setexeccon('%s'): %s\n",
+@@ -459,6 +462,7 @@ bool Service::Start() {
+                 _exit(127);
+             }
+         }
++*/
+ 
+         std::vector<std::string> expanded_args;
+         std::vector<char*> strs;

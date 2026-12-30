@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MagneFire <IDaNLContact@gmail.com>
+Date: Thu, 7 Jan 2021 18:39:31 +0100
+Subject: [PATCH] msm8909: Fix kernel includes.
+
+---
+ msm8909/common.mk | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/msm8909/common.mk b/msm8909/common.mk
+index 7996a31..b15f3fb 100644
+--- a/msm8909/common.mk
++++ b/msm8909/common.mk
+@@ -65,3 +65,4 @@ ifeq ($(call is-vendor-board-platform,QCOM),true)
+ endif
+ 
+ common_clang_flags := true
++kernel_includes += $(LOCAL_PATH)/../../../msm8x09/kernel-headers/

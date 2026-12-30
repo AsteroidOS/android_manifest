@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MagneFire <IDaNLContact@gmail.com>
+Date: Thu, 5 Nov 2020 13:15:12 +0100
+Subject: [PATCH] (hybris) Make cutils aware of the new log location
+
+---
+ init/devices.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/init/devices.cpp b/init/devices.cpp
+index cffc5619b..68521e763 100644
+--- a/init/devices.cpp
++++ b/init/devices.cpp
+@@ -728,7 +728,7 @@ static void handle_generic_device_event(struct uevent *uevent)
+      } else if(!strncmp(uevent->subsystem, "misc", 4) &&
+                  !strncmp(name, "log_", 4)) {
+          INFO("kernel logger is deprecated\n");
+-         base = "/dev/log/";
++         base = "/dev/alog/";
+          make_dir(base, 0755);
+          name += 4;
+      } else

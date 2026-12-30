@@ -1,0 +1,115 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Carsten Munk <carsten.munk@jollamobile.com>
+Date: Tue, 30 Jun 2015 10:38:03 +0200
+Subject: [PATCH] (hybris) New libdsyscalls patch
+
+Conflicts:
+	libc/include/sys/_system_properties.h
+
+Change-Id: I65f1f6dbb8569ce8ecb8ae7dffc0b091e3664fc6
+---
+ libc/Android.mk                       | 37 ++++++++++++++++++++++++++-
+ libc/hybris/libdsyscalls.c            | 25 ++++++++++++++++++
+ libc/include/sys/_system_properties.h |  2 ++
+ 3 files changed, 63 insertions(+), 1 deletion(-)
+ create mode 100644 libc/hybris/libdsyscalls.c
+
+diff --git a/libc/Android.mk b/libc/Android.mk
+index 1ca84c14a..7c729b627 100644
+--- a/libc/Android.mk
++++ b/libc/Android.mk
+@@ -1401,7 +1401,7 @@ LOCAL_PACK_MODULE_RELOCATIONS := false
+ # create a "cloaked" dependency on libgcc.a in libc though the libraries, which is not what
+ # you wanted!
+ 
+-LOCAL_SHARED_LIBRARIES := libdl
++LOCAL_SHARED_LIBRARIES := libdl libdsyscalls
+ LOCAL_WHOLE_STATIC_LIBRARIES := libc_common libjemalloc
+ 
+ LOCAL_CXX_STL := none
+@@ -1451,6 +1451,41 @@ LOCAL_NATIVE_COVERAGE := $(bionic_coverage)
+ 
+ include $(BUILD_SHARED_LIBRARY)
+ 
++# libdsyscalls.so
++# ========================================================
++include $(CLEAR_VARS)
++
++# NOTE: --exclude-libs=libgcc.a makes sure that any symbols libdl.so pulls from
++# libgcc.a are made static to libdyscalls.so.  This in turn ensures that libraries that
++# a) pull symbols from libgcc.a and b) depend on libdl.so will not rely on libdl.so
++# to provide those symbols, but will instead pull them from libgcc.a.  Specifically,
++# we use this property to make sure libc.so has its own copy of the code from
++# libgcc.a it uses.
++#
++# DO NOT REMOVE --exclude-libs!
++
++LOCAL_LDFLAGS := -Wl,--exclude-libs=libgcc.a
++
++# for x86, exclude libgcc_eh.a for the same reasons as above
++LOCAL_LDFLAGS_x86 := -Wl,--exclude-libs=libgcc_eh.a
++LOCAL_LDFLAGS_x86_64 := $(LOCAL_LDFLAGS_x86)
++
++LOCAL_SRC_FILES:= hybris/libdsyscalls.c
++LOCAL_CFLAGS := -Wall -Wextra -Wunused -Werror
++
++LOCAL_MODULE := libdsyscalls
++LOCAL_ADDITIONAL_DEPENDENCIES := 
++
++# NOTE: libdl needs __aeabi_unwind_cpp_pr0 from libgcc.a but libgcc.a needs a
++# few symbols from libc. Using --no-undefined here results in having to link
++# against libc creating a circular dependency which is removed and we end up
++# with missing symbols. Since this library is just a bunch of stubs, we set
++# LOCAL_ALLOW_UNDEFINED_SYMBOLS to remove --no-undefined from the linker flags.
++LOCAL_ALLOW_UNDEFINED_SYMBOLS := true
++LOCAL_SYSTEM_SHARED_LIBRARIES :=
++
++include $(BUILD_SHARED_LIBRARY)
++
+ # ========================================================
+ # libc_logging.a
+ # ========================================================
+diff --git a/libc/hybris/libdsyscalls.c b/libc/hybris/libdsyscalls.c
+new file mode 100644
+index 000000000..1bb6bc9f7
+--- /dev/null
++++ b/libc/hybris/libdsyscalls.c
+@@ -0,0 +1,25 @@
++/*
++ * Copyright (C) 2007 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++#include <errno.h>
++#include <sys/cdefs.h>
++
++static __thread void *tls_hooks[16];
++
++void *__get_tls_hooks()
++{
++    return tls_hooks;
++}
+diff --git a/libc/include/sys/_system_properties.h b/libc/include/sys/_system_properties.h
+index 3b1f7d0a8..2625bbcec 100644
+--- a/libc/include/sys/_system_properties.h
++++ b/libc/include/sys/_system_properties.h
+@@ -59,6 +59,8 @@ struct prop_msg
+ };
+ 
+ #define PROP_MSG_SETPROP 1
++#define PROP_MSG_GETPROP 2
++#define PROP_MSG_LISTPROP 3
+ 
+ /*
+ ** Rules:
