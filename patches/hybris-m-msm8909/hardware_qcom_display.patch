@@ -1,0 +1,44 @@
+diff --git a/msm8909/common.mk b/msm8909/common.mk
+index e74956e2..3de5620b 100644
+--- a/msm8909/common.mk
++++ b/msm8909/common.mk
+@@ -45,6 +45,7 @@ kernel_includes :=
+ ifeq ($(TARGET_USES_QCOM_BSP),true)
+ # Enable QCOM Display features
+     common_flags += -DQTI_BSP
++    common_includes += $(BOARD_QCOM_OPENSOURCE_DIR)/include
+ endif
+ ifneq ($(call is-platform-sdk-version-at-least,18),true)
+     common_flags += -DANDROID_JELLYBEAN_MR1=1
+@@ -58,3 +59,6 @@ ifeq ($(call is-vendor-board-platform,QCOM),true)
+     common_deps += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
+     kernel_includes += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
+ endif
++kernel_includes += $(LOCAL_PATH)/../../../msm8x09/kernel-headers/
++kernel_includes += $(LOCAL_PATH)/../../../msm8x26/kernel-headers/
++kernel_includes += $(LOCAL_PATH)/../../../../../system/media/audio/include
+diff --git a/msm8909/libhwcomposer/hwc_utils.h b/msm8909/libhwcomposer/hwc_utils.h
+index 4732d5c2..0dc71e17 100644
+--- a/msm8909/libhwcomposer/hwc_utils.h
++++ b/msm8909/libhwcomposer/hwc_utils.h
+@@ -26,7 +26,7 @@
+ 
+ #include <fcntl.h>
+ #include <math.h>
+-#include <hardware/display_defs.h>
++#include <exhwcomposer_defs.h>
+ #include <hardware/hwcomposer.h>
+ #include <gr.h>
+ #include <gralloc_priv.h>
+diff --git a/msm8909/liboverlay/overlayUtils.cpp b/msm8909/liboverlay/overlayUtils.cpp
+index 850a4f7d..cbd52aed 100644
+--- a/msm8909/liboverlay/overlayUtils.cpp
++++ b/msm8909/liboverlay/overlayUtils.cpp
+@@ -37,7 +37,6 @@
+ #include "mdpWrapper.h"
+ #include "mdp_version.h"
+ #include <hardware/hwcomposer_defs.h>
+-#include <hardware/display_defs.h>
+ 
+ // just a helper static thingy
+ namespace {
