@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MagneFire <IDaNLContact@gmail.com>
+Date: Thu, 7 Jan 2021 16:34:33 +0100
+Subject: [PATCH] msm8226: Include kernel headers to path.
+
+---
+ msm8226/common.mk | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/msm8226/common.mk b/msm8226/common.mk
+index 1045945d6cdf208e8980a489fb3571191d3ec298..5f1c57460bece7ee77ed663de375353365e76012 100644
+--- a/msm8226/common.mk
++++ b/msm8226/common.mk
+@@ -59,3 +59,4 @@ ifeq ($(call is-vendor-board-platform,QCOM),true)
+     common_deps += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr
+     kernel_includes += $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr/include
+ endif
++kernel_includes += $(LOCAL_PATH)/../../../msm8x26/kernel-headers/

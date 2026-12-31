@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="aosp" fetch="https://android.googlesource.com" />
+  <remote name="github" fetch="https://github.com/" />
+  <default revision="refs/tags/android-7.1.1_r59" remote="aosp" sync-j="4" />
+
+  <project path="art" name="platform/art" />
+  <project path="bootable/recovery" name="platform/bootable/recovery" />
+  <project path="build/kati" name="platform/build/kati" />
+  <project path="development" name="platform/development" />
+  <project path="device/common" name="device/common" />
+  <project path="device/generic/armv7-a-neon" name="device/generic/armv7-a-neon" />
+  <project path="device/generic/common" name="device/generic/common" />
+  <project path="external/bison" name="platform/external/bison" />
+  <project path="external/boringssl" name="platform/external/boringssl" />
+  <project path="external/clang" name="platform/external/clang" />
+  <project path="external/compiler-rt" name="platform/external/compiler-rt" />
+  <project path="external/dng_sdk" name="platform/external/dng_sdk" />
+  <project path="external/expat" name="platform/external/expat" />
+  <project path="external/fec" name="platform/external/fec" />
+  <project path="external/freetype" name="platform/external/freetype" />
+  <project path="external/giflib" name="platform/external/giflib" />
+  <project path="external/gmock" name="platform/external/gmock" />
+  <project path="external/gtest" name="platform/external/gtest" />
+  <project path="external/icu" name="platform/external/icu" />
+  <project path="external/jemalloc" name="platform/external/jemalloc" />
+  <project path="external/junit" name="platform/external/junit" />
+  <project path="external/kernel-headers" name="platform/external/kernel-headers" />
+  <project path="external/libcap" name="platform/external/libcap" />
+  <project path="external/libcxx" name="platform/external/libcxx" />
+  <project path="external/libcxxabi" name="platform/external/libcxxabi" />
+  <project path="external/libjpeg-turbo" name="platform/external/libjpeg-turbo" />
+  <project path="external/libnfc-nxp" name="platform/external/libnfc-nxp" />
+  <project path="external/libnl" name="platform/external/libnl" />
+  <project path="external/libpng" name="platform/external/libpng" />
+  <project path="external/libselinux" name="platform/external/libselinux" />
+  <project path="external/libunwind" name="platform/external/libunwind" />
+  <project path="external/libunwind_llvm" name="platform/external/libunwind_llvm" />
+  <project path="external/llvm" name="platform/external/llvm" />
+  <project path="external/lzma" name="platform/external/lzma" />
+  <project path="external/pcre" name="platform/external/pcre" />
+  <project path="external/piex" name="platform/external/piex" />
+  <project path="external/protobuf" name="platform/external/protobuf" />
+  <project path="external/safe-iop" name="platform/external/safe-iop" />
+  <project path="external/selinux" name="platform/external/selinux" />
+  <project path="external/sfntly" name="platform/external/sfntly" />
+  <project path="external/skia" name="platform/external/skia" />
+  <project path="external/sonivox" name="platform/external/sonivox" />
+  <project path="external/speex" name="platform/external/speex" />
+  <project path="external/squashfs-tools" name="platform/external/squashfs-tools" />
+  <project path="external/svox" name="platform/external/svox" />
+  <project path="external/webp" name="platform/external/webp" />
+  <project path="external/zlib" name="platform/external/zlib" />
+  <project path="frameworks/av" name="platform/frameworks/av" />
+  <project path="frameworks/base" name="platform/frameworks/base" />
+  <project path="frameworks/opt/net/wifi" name="platform/frameworks/opt/net/wifi" />
+  <project path="frameworks/support" name="platform/frameworks/support" />
+  <project path="frameworks/wilhelm" name="platform/frameworks/wilhelm" />
+  <project path="hardware/libhardware_legacy" name="platform/hardware/libhardware_legacy" />
+  <project path="hardware/qcom/msm8x26" name="platform/hardware/qcom/msm8x26" />
+  <project path="hardware/qcom/wlan" name="platform/hardware/qcom/wlan" />
+  <project path="hardware/ril" name="platform/hardware/ril" />
+  <project path="libcore" name="platform/libcore" />
+  <project path="libnativehelper" name="platform/libnativehelper" />
+  <project path="prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" clone-depth="1" />
+  <project path="prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9" name="platform/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9" clone-depth="1" />
+  <project path="prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.15-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.15-4.8" clone-depth="1" />
+  <project path="prebuilts/misc" name="platform/prebuilts/misc" clone-depth="1" />
+  <project path="prebuilts/ndk" name="platform/prebuilts/ndk" clone-depth="1" />
+  <project path="prebuilts/ninja/linux-x86" name="platform/prebuilts/ninja/linux-x86" clone-depth="1" />
+  <project path="prebuilts/sdk" name="platform/prebuilts/sdk" clone-depth="1" />
+  <project path="system/extras" name="platform/system/extras" />
+  <project path="system/media" name="platform/system/media" />
+  <project path="system/sepolicy" name="platform/system/sepolicy" />
+  <project path="system/tools/aidl" name="platform/system/tools/aidl" />
+  <project path="system/vold" name="platform/system/vold" />
+
+  <project path="build" name="platform/build">
+    <copyfile src="core/root.mk" dest="Makefile" />
+  </project>
+  <project path="bionic" name="platform/bionic" />
+  <project path="system/core" name="platform/system/core" />
+  <project path="frameworks/native" name="platform/frameworks/native" />
+  <project path="hardware/libhardware" name="platform/hardware/libhardware" />
+  <project path="hardware/qcom/display" name="platform/hardware/qcom/display" />
+  <project path="libhybris" name="libhybris/libhybris" remote="github" revision="14e0589f4923c673a552832ca06e9937c72b9472" />
+</manifest>

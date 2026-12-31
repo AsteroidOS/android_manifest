@@ -1,0 +1,108 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Florent Revest <revestflo@gmail.com>
+Date: Fri, 21 Aug 2015 15:00:58 +0200
+Subject: [PATCH] gralloc.h, hwcomposer.h and hwcomposer_defs.h: adds
+ definitions and structures needed by the TARGET_USES_QCOM_BSP flag
+
+---
+ include/hardware/gralloc.h         | 19 +++++++++++++++++++
+ include/hardware/hwcomposer.h      |  6 ++++++
+ include/hardware/hwcomposer_defs.h | 17 ++++++++++++++---
+ 3 files changed, 39 insertions(+), 3 deletions(-)
+
+diff --git a/include/hardware/gralloc.h b/include/hardware/gralloc.h
+index 779915c89a69e3dfe942b8b2534a1db7914f7c52..ed6675d38af7cb509cf3038dd0334fdaaa86e8c8 100644
+--- a/include/hardware/gralloc.h
++++ b/include/hardware/gralloc.h
+@@ -145,6 +145,12 @@ enum {
+     GRALLOC_USAGE_PRIVATE_MASK          = 0xF0000000,
+ };
+ 
++enum {
++    /* Gralloc perform enums */
++    GRALLOC_MODULE_PERFORM_UPDATE_BUFFER_GEOMETRY = 0,
++    GRALLOC_MODULE_PERFORM_PRIVATE_START
++};
++
+ /*****************************************************************************/
+ 
+ /**
+@@ -326,6 +332,19 @@ typedef struct gralloc_module_t {
+ typedef struct alloc_device_t {
+     struct hw_device_t common;
+ 
++    /*
++     * (*allocSize)() Allocates a buffer in graphic memory with the requested
++     * bufferSize parameter and returns a buffer_handle_t and the stride in
++     * pixels to allow the implementation to satisfy hardware constraints on
++     * the width of a pixmap (eg: it may have to be multiple of 8 pixels).
++     * The CALLER TAKES OWNERSHIP of the buffer_handle_t.
++     *
++     * Returns 0 on success or -errno on error.
++     */
++     int (*allocSize)(struct alloc_device_t* dev,
++             int w, int h, int format, int usage,
++             buffer_handle_t* handle, int* stride, int bufferSize);
++
+     /* 
+      * (*alloc)() Allocates a buffer in graphic memory with the requested
+      * parameters and returns a buffer_handle_t and the stride in pixels to
+diff --git a/include/hardware/hwcomposer.h b/include/hardware/hwcomposer.h
+index 61218bba91784a5ff580c49a2337446fe9bcc44c..0a480885d64552dc92e6694e349f38d4ee1c23ea 100644
+--- a/include/hardware/hwcomposer.h
++++ b/include/hardware/hwcomposer.h
+@@ -179,6 +179,12 @@ typedef struct hwc_layer_1 {
+              */
+             hwc_region_t visibleRegionScreen;
+ 
++#ifdef QCOM_BSP
++            /* Region of the layer changed in the source buffer since
++             * previous frame */
++            hwc_rect_t dirtyRect;
++#endif
++
+             /* Sync fence object that will be signaled when the buffer's
+              * contents are available. May be -1 if the contents are already
+              * available. This field is only valid during set(), and should be
+diff --git a/include/hardware/hwcomposer_defs.h b/include/hardware/hwcomposer_defs.h
+index 18b30bcc3bfa805e5d3a41dbefbe8255c8adbf04..12a9724ecadda1f7422a399133bc5648e6c5dbe0 100644
+--- a/include/hardware/hwcomposer_defs.h
++++ b/include/hardware/hwcomposer_defs.h
+@@ -150,7 +150,14 @@ enum {
+      * composition type of this layer, then the hwcomposer will allow async
+      * position updates to this layer via setCursorPositionAsync().
+      */
+-    HWC_IS_CURSOR_LAYER = 0x00000002
++    HWC_IS_CURSOR_LAYER = 0x00000002,
++
++    /*
++     * HWC_SCREENSHOT_ANIMATOR_LAYER is set by surfaceflinger to indicate that this
++     * layer is a screenshot animating layer.  HWC uses this info to disable rotation
++     * animation on External Display
++     */
++        HWC_SCREENSHOT_ANIMATOR_LAYER = 0x00000004
+ };
+ 
+ /*
+@@ -179,7 +186,10 @@ enum {
+        cursor overlay hardware. hwcomposer will also all async position updates
+        of this layer outside of the normal prepare()/set() loop. Added in
+        HWC_DEVICE_API_VERSION_1_4. */
+-    HWC_CURSOR_OVERLAY =  5
++    HWC_CURSOR_OVERLAY =  5,
++
++    /* this layer will be handled in the HWC, using a blit engine */
++    HWC_BLIT = 6
+  };
+ /*
+  * hwc_layer_t::blending values
+@@ -247,7 +257,8 @@ enum {
+ 
+ /* Allowed events for hwc_methods::eventControl() */
+ enum {
+-    HWC_EVENT_VSYNC     = 0
++    HWC_EVENT_VSYNC     = 0,
++    HWC_EVENT_ORIENTATION
+ };
+ 
+ /* Display types and associated mask bits. */
