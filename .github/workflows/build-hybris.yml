@@ -11,6 +11,7 @@ on:
           - hybris-m-msm8226
           - hybris-m-msm8909
           - hybris-m-omap3
+          - hybris-n-msm8226
           - hybris-n-msm8909
           - hybris-o-msm8909
           - hybris-p-armv7-binder32
@@ -48,6 +49,7 @@ jobs:
             {"target": "hybris-m-msm8226", "dockerfile": "aosp-m", "script": "build-m-msm8226.sh"}
             {"target": "hybris-m-msm8909", "dockerfile": "aosp-m", "script": "build-m-msm8909.sh"}
             {"target": "hybris-m-omap3", "dockerfile": "aosp-m", "script": "build-m-omap3.sh"}
+            {"target": "hybris-n-msm8226", "dockerfile": "aosp-o-p", "script": "build-n-msm8226.sh"}
             {"target": "hybris-n-msm8909", "dockerfile": "aosp-o-p", "script": "build-n-msm8909.sh"}
             {"target": "hybris-o-msm8909", "dockerfile": "aosp-o-p", "script": "build-o-msm8909.sh"}
             {"target": "hybris-p-armv7-binder32", "dockerfile": "aosp-o-p", "script": "build-p-armv7-binder32.sh"}
